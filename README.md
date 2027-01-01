@@ -16,6 +16,27 @@ Ce portfolio est une vitrine de mes compétences en développement, design et au
 
 - **Contact:** Un formulaire de contact disponible, ainsi que mon CV.
 
+## Installation
+
+Le projet demande Node 24 (version indiquée dans `.nvmrc`).
+
+```bash
+npm ci                           # installe les versions exactes de package-lock.json
+npm start                        # serveur de développement, http://localhost:3000
+npm run build                    # construit le site et pré-rend le HTML dans build/
+npm test -- --watchAll=false     # lance les tests une fois
+```
+
+Pour ajouter ou mettre à jour une dépendance, utilisez `npm install`, puis commitez `package.json` et `package-lock.json` ensemble.
+
+## Branches
+
+- **`develop`** : branche de travail. Toute évolution part de `develop` et y revient par une pull request.
+- **`main`** : version publiée sur [www.lycdev.tech](https://www.lycdev.tech). Elle ne change qu'à la publication, par une pull request de `develop` vers `main`.
+- **Correctif urgent** : il part de `main`, y revient par une pull request, puis est reporté dans `develop`.
+
+Chaque pull request vers `develop` ou `main` lance automatiquement le build et les tests.
+
 ## Comment contribuer
 
 Si vous avez des suggestions pour l'amélioration de mes projets existants, des idées pour de nouveaux projets ou des commentaires généraux, n'hésitez pas à ouvrir une issue ou à soumettre une demande de pull request. Votre contribution est appréciée !
