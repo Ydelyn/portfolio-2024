@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+# Un nouveau push sur la PR annule l'exécution précédente.
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build-et-tests:
+    # Nom utilisé par la protection des branches : le changer oblige à la mettre à jour.
+    name: Build et tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v6
+
+      - name: Installer Node
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      # GitHub définit CI=true : un avertissement ESLint fait échouer le build.
+      - name: Construire le site
+        run: npm run build
+
+      - name: Lancer les tests
+        run: npm test -- --watchAll=false --passWithNoTests

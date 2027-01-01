@@ -6,6 +6,9 @@
   "repository": "https://github.com/taniyow/react-portfolio",
   "author": "Lorris Colini <lorris.colini@gmail.com>",
   "license": "MIT",
+  "engines": {
+    "node": "24.x"
+  },
   "dependencies": {
     "@emailjs/browser": "^3.6.2",
     "@emotion/react": "^11.11.4",
@@ -64,6 +67,7 @@
     ]
   },
   "devDependencies": {
+    "ajv": "^8.17.1",
     "emailjs": "^4.0.0"
   }
 }
