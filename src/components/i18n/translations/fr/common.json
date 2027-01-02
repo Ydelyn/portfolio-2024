@@ -11,6 +11,17 @@
         "about": "A propos",
         "contact": "Contact"
     },
+    "menu": {
+        "label": "Menu",
+        "open": "Ouvrir le menu",
+        "close": "Fermer le menu"
+    },
+    "project_image": {
+        "alt": "Projet {{title}}"
+    },
+    "speed_dial": {
+        "aria_label": "Réseaux sociaux"
+    },
     "resume" : "Mon CV",
     "content": {
         "job1": "Développeur",
