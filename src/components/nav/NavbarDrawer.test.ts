@@ -1,3 +1,5 @@
+import { beforeEach, describe, expect, test } from "vitest";
+
 import {
   afficherSite,
   attendre,
@@ -9,12 +11,13 @@ import {
   preparerNavigateur,
   screen,
 } from "../../test-utils";
+import type { Cle } from "../../test-utils";
 
 const MOBILE = { largeur: 375 };
 
 // Menu ouvert, seuls ses propres liens sont accessibles : ceux du menu latéral,
 // de même nom, sont masqués avec le reste de la page.
-const lienDuMenu = (cle) => screen.getByRole("link", { name: lireCle("en", cle) });
+const lienDuMenu = (cle: Cle) => screen.getByRole("link", { name: lireCle("en", cle) });
 
 describe("menu mobile", () => {
   beforeEach(preparerNavigateur);

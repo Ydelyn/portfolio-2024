@@ -9,7 +9,6 @@
   border-radius: 16px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(132,74,194,0.3);
   width: 50%;
   height: 28em;
@@ -21,7 +20,6 @@
   color: inherit;
   background-color: rgba(132,74,194,0.3);
   backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   text-decoration: none;
   padding: 8px 12px;
   border-radius: 8px;

@@ -3,6 +3,12 @@ import Helmet from "react-helmet";
 import Resume from "../settings/resume.json";
 import Settings from "../settings/settings.json";
 
+// Hors navigateur, Helmet garde en mémoire ce qu'il a rendu. Le résultat est
+// ignoré : index.html contient déjà les métadonnées.
+export const purgerMetadonnees = () => {
+    Helmet.renderStatic();
+};
+
 export const HelmetMeta = () => {
     return (
         <Helmet>

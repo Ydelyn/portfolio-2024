@@ -1,5 +1,4 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
-/* eslint-disable react-hooks/rules-of-hooks */
+/* eslint-disable jsx-a11y/anchor-is-valid -- « # » ramène en haut de la page */
 import React from "react";
 import { Typography } from "@material-ui/core";
 import { useState } from "react";

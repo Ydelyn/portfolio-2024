@@ -30,9 +30,16 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
-      # GitHub définit CI=true : un avertissement ESLint fait échouer le build.
+      # Un simple avertissement ESLint suffit à faire échouer cette étape.
+      - name: Vérifier le style du code
+        run: npm run lint
+
+      - name: Vérifier les types
+        run: npm run typecheck
+
+      # Échoue aussi si le HTML pré-rendu ne contient pas les textes du site.
       - name: Construire le site
         run: npm run build
 
       - name: Lancer les tests
-        run: npm test -- --watchAll=false --passWithNoTests
+        run: npm test -- --run

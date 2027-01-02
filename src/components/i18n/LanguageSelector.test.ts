@@ -1,3 +1,5 @@
+import { beforeEach, describe, expect, test } from "vitest";
+
 import {
   afficherSite,
   basculerLangue,
@@ -5,9 +7,10 @@ import {
   preparerNavigateur,
   screen,
 } from "../../test-utils";
+import type { Cle, Langue } from "../../test-utils";
 
 // Textes visibles dans chaque section, tous différents d'une langue à l'autre.
-const CLES_VISIBLES = [
+const CLES_VISIBLES: Cle[] = [
   "resume",
   "sideNavbar.home",
   "sideNavbar.projects",
@@ -26,7 +29,7 @@ const CLES_VISIBLES = [
   "contact.submit",
 ];
 
-const clesAffichees = (langue) =>
+const clesAffichees = (langue: Langue) =>
   CLES_VISIBLES.filter((cle) => screen.queryByText(lireCle(langue, cle)) !== null);
 
 describe("changement de langue", () => {

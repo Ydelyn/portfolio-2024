@@ -1,3 +1,5 @@
+import { beforeEach, describe, expect, test } from "vitest";
+
 import {
   afficherSite,
   basculerLangue,
@@ -7,16 +9,20 @@ import {
   screen,
   within,
 } from "../../test-utils";
+import type { Langue } from "../../test-utils";
 
 // i18next affiche la clé elle-même quand sa traduction manque.
 const CLE_BRUTE = /\bworks\.\w+/;
 
-const projetsSansTraduction = (langue) => {
+const projetsSansTraduction = (langue: Langue) => {
   const section = cibleDuLien(
     screen.getByRole("link", { name: lireCle(langue, "sideNavbar.projects") })
   );
+  if (section === null) {
+    throw new Error("Section des projets introuvable.");
+  }
   const projets = within(section).getAllByRole("link");
-  return projets.map((projet) => projet.textContent).filter((texte) => CLE_BRUTE.test(texte));
+  return projets.map((projet) => projet.textContent).filter((texte) => CLE_BRUTE.test(texte ?? ""));
 };
 
 describe("liste des projets", () => {
