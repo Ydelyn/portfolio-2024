@@ -38,7 +38,7 @@ const rendreHorsNavigateur = async () => {
         copyPublicDir: false,
         rolldownOptions: { output: { entryFileNames: "prerender.mjs" } },
       },
-      // Node importe mal les paquets CommonJS de Material UI v4 : tout est regroupé.
+      // Node importe mal certains paquets CommonJS (react-transition-group) : tout est regroupé.
       ssr: { noExternal: true },
     });
 

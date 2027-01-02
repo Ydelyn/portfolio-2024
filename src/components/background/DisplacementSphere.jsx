@@ -224,7 +224,13 @@ const DisplacementSphere = (props) => {
     }, [isInViewport, prefersReducedMotion]);
 
     return (
-        <Transition appear in onEnter={reflow} timeout={3000}>
+        <Transition
+            appear
+            in
+            nodeRef={canvasRef}
+            onEnter={() => reflow(canvasRef.current)}
+            timeout={3000}
+        >
             {(status) => (
                 <canvas
                     aria-hidden

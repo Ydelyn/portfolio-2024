@@ -83,12 +83,30 @@ describe("pré-rendu", () => {
     expect(propresAuFrancais.filter((texte) => presents.includes(texte))).toEqual([]);
   });
 
-  test("les styles des deux versions de Material UI sont renvoyés à part", () => {
+  test("les styles de la page et des composants sont renvoyés à part", () => {
     const { html, css } = prerendre();
 
     expect(html).not.toMatch(/<style/i);
-    expect(css).toContain(".prerendu-"); // v4
-    expect(css).toContain(".css-"); // v5
+    expect(css).toMatch(/\bbody\s*\{/); // CssBaseline
+    expect(css).toContain(".css-"); // composants
+  });
+
+  test("le HTML ne contient aucun préchargement", () => {
+    const { html } = prerendre();
+
+    // React n'en ajoute que pour les images : sans elles, rien ne serait vérifié.
+    expect(html).toMatch(/<img\b/);
+    expect(html).not.toMatch(/<link\b[^>]*\brel="preload"/i);
+  });
+
+  test("le HTML contient les liens vers les réseaux sociaux", () => {
+    const adresses = [...prerendre().html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map(
+      ([, adresse]) => nettoyer(adresse)
+    );
+
+    expect(adresses).toEqual(
+      expect.arrayContaining(resume.basics.profiles.map(({ url }) => url))
+    );
   });
 
   test("deux appels successifs donnent le même HTML", () => {

@@ -3,15 +3,17 @@ import { beforeEach, describe, expect, test } from "vitest";
 import {
   afficherSite,
   attendre,
+  basculerLangue,
   boutonFermetureMenu,
   cibleDuLien,
+  donnerFocus,
   fireEvent,
   lireCle,
   ouvrirMenuMobile,
   preparerNavigateur,
   screen,
 } from "../../test-utils";
-import type { Cle } from "../../test-utils";
+import type { Cle, Langue } from "../../test-utils";
 
 const MOBILE = { largeur: 375 };
 
@@ -53,6 +55,43 @@ describe("menu mobile", () => {
 
     await attendre(() => expect(fermeture).not.toBeInTheDocument());
   });
+
+  test.each([
+    [
+      "la touche Échap",
+      () => fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" }),
+    ],
+    ["le bouton de fermeture", () => fireEvent.click(boutonFermetureMenu())],
+  ])("fermé par %s, rend le focus au bouton d'ouverture", async (_moyen, fermer) => {
+    afficherSite(MOBILE);
+    const ouverture = screen.getByRole("button", { name: lireCle("en", "menu.open") });
+    donnerFocus(ouverture);
+    fireEvent.click(ouverture);
+    // Sans ce départ du focus, son retour ne prouverait rien.
+    const menu = screen.getByRole("dialog");
+    expect(menu).toContainElement(document.activeElement as HTMLElement);
+
+    fermer();
+
+    await attendre(() => expect(menu).not.toBeInTheDocument());
+    expect(ouverture).toHaveFocus();
+  });
+
+  test.each<Langue>(["en", "fr"])(
+    "ses boutons d'ouverture et de fermeture sont nommés dans la langue affichée (%s)",
+    async (langue) => {
+      afficherSite(MOBILE);
+      if (langue === "fr") basculerLangue();
+
+      fireEvent.click(
+        await screen.findByRole("button", { name: lireCle(langue, "menu.open") })
+      );
+
+      expect(
+        screen.getByRole("button", { name: lireCle(langue, "menu.close") })
+      ).toBeInTheDocument();
+    }
+  );
 
   test("se ferme au clic sur un lien, qui mène à sa section", async () => {
     afficherSite(MOBILE);

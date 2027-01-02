@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { attendre, demonter, lireCle, preparerNavigateur, screen } from "./test-utils";
+import type { SiteAffiche } from "./test-utils";
 
 const TEXTE_PRERENDU = "Texte du HTML pré-rendu";
 
@@ -14,6 +15,8 @@ const installerPagePrerendue = () => {
 };
 
 describe("démarrage du site", () => {
+  let siteAffiche: SiteAffiche | undefined;
+
   beforeEach(() => {
     preparerNavigateur();
     // index.tsx agit dès son chargement : il doit être rechargé à chaque test.
@@ -21,8 +24,8 @@ describe("démarrage du site", () => {
   });
 
   afterEach(() => {
-    const racine = document.getElementById("root");
-    if (racine) demonter(racine);
+    if (siteAffiche) demonter(siteAffiche);
+    siteAffiche = undefined;
     document.body.innerHTML = "";
     document.getElementById("styles-prerendu")?.remove();
   });
@@ -30,7 +33,7 @@ describe("démarrage du site", () => {
   test("le site remplace le HTML pré-rendu sans le dupliquer et retire ses styles", async () => {
     installerPagePrerendue();
 
-    await import("./index");
+    siteAffiche = (await import("./index")).site;
 
     // getByRole échoue si l'ancien titre reste à côté du nouveau.
     await attendre(() =>

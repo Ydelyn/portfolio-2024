@@ -11,6 +11,17 @@
         "about": "About",
         "contact": "Contact"
     },
+    "menu": {
+        "label": "Menu",
+        "open": "Open menu",
+        "close": "Close menu"
+    },
+    "project_image": {
+        "alt": "{{title}} Project"
+    },
+    "speed_dial": {
+        "aria_label": "Social networks"
+    },
     "resume": "Resume",
     "content": {
         "job1": "Full Stack",

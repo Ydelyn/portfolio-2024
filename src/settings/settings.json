@@ -2,6 +2,7 @@
   "colors": {
     "primary": "#884ac2",
     "secondary": "#44a1a0",
+    "overlay": "#844ac2",
     "black": "#111111",
     "white": "#fafafa"
   }

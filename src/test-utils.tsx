@@ -1,24 +1,29 @@
 /*
  * Outils partagés par tous les tests.
  *
- * Les tests passent par le site complet (App) et n'importent ni composant, ni
- * bibliothèque autre que Vitest : tout ce qui dépend de Testing Library,
- * d'i18next ou des limites de jsdom est ici, et les modules remplacés sont dans
- * setupTests.ts.
+ * Les tests passent par le site complet (App), sauf pour le texte animé, et
+ * n'importent ni composant, ni bibliothèque autre que Vitest : tout ce qui dépend
+ * de Testing Library, d'i18next ou des limites de jsdom est ici, et les modules
+ * remplacés sont dans setupTests.ts.
  */
-import { render, fireEvent, screen } from "@testing-library/react";
+import { act, render, fireEvent, screen } from "@testing-library/react";
 import type { ParseKeys } from "i18next";
+import type { Root } from "react-dom/client";
 import { vi } from "vitest";
 
 import { creerSite, traductions } from "./app/creerSite";
+import { TextDecrypt } from "./components/content/TextDecrypt";
 import { oublierEnvois } from "./test-envois";
 
 // Réessaie une vérification jusqu'à ce qu'elle passe.
 export { fireEvent, screen, waitFor as attendre, within } from "@testing-library/react";
-// Pour un site affiché par index.tsx, que Testing Library ne démonte pas.
-export { unmountComponentAtNode as demonter } from "react-dom";
 export { traductions } from "./app/creerSite";
 export { messagesEnvoyes } from "./test-envois";
+
+export type SiteAffiche = Root;
+
+// Pour un site affiché par index.tsx, que Testing Library ne démonte pas.
+export const demonter = (site: SiteAffiche) => site.unmount();
 
 /* ---------- Navigateur ---------- */
 
@@ -39,6 +44,24 @@ export const preparerNavigateur = () => {
 
 export const retirerLocalStorage = () => {
   vi.stubGlobal("localStorage", undefined);
+};
+
+// Renvoie la liste, complétée au fil du test, des erreurs et avertissements
+// écrits dans la console. React n'écrit certains avertissements qu'une fois par
+// fichier de test : ne compter que sur le premier affichage du fichier.
+export const surveillerConsole = () => {
+  const messages: string[] = [];
+  const noter = (...valeurs: unknown[]) => {
+    messages.push(valeurs.map(String).join(" "));
+  };
+  vi.spyOn(console, "error").mockImplementation(noter);
+  vi.spyOn(console, "warn").mockImplementation(noter);
+  return messages;
+};
+
+// fireEvent.click ne donne pas le focus, contrairement à un vrai clic.
+export const donnerFocus = (element: HTMLElement) => {
+  act(() => element.focus());
 };
 
 interface Ecran {
@@ -127,6 +150,44 @@ export const afficherSite = ({
   return { quitter: unmount };
 };
 
+/* ---------- Texte animé ---------- */
+
+const ETAPES_MAX = 10000;
+
+// Exige `vi.unmock` du composant et des minuteurs simulés dans le test. L'animation
+// avance d'une minuterie à la fois, sans supposer leur durée ni leur nombre.
+export const afficherTexteAnime = (texteInitial: string) => {
+  const { container, rerender, unmount } = render(<TextDecrypt text={texteInitial} />);
+
+  // Sans l'espace insécable que le composant ajoute à la fin.
+  const lire = () => container.textContent.replace(/\u00a0$/, "");
+
+  const avancer = () => {
+    act(() => {
+      vi.advanceTimersToNextTimer();
+    });
+    return lire();
+  };
+
+  // Va jusqu'au bout de l'animation et renvoie chaque texte affiché.
+  const terminer = () => {
+    const etats: string[] = [];
+    while (vi.getTimerCount() > 0) {
+      if (etats.length >= ETAPES_MAX) throw new Error("L'animation ne se termine pas.");
+      etats.push(avancer());
+    }
+    return etats;
+  };
+
+  return {
+    lire,
+    avancer,
+    terminer,
+    changer: (texte: string) => rerender(<TextDecrypt text={texte} />),
+    quitter: unmount,
+  };
+};
+
 /* ---------- Langue ---------- */
 
 export type Langue = keyof typeof traductions;
@@ -196,13 +257,6 @@ export const ouvrirMenuMobile = () => {
   fireEvent.click(screen.getByRole("button", { name: /drawer|menu/i, hidden: true }));
 };
 
-// Ce bouton n'a pas de nom accessible aujourd'hui. Menu ouvert, le reste de la
-// page est masqué aux technologies d'assistance : c'est le seul bouton restant
-// qui n'appartienne pas à un lien. Il sera encore trouvé une fois nommé.
-export const boutonFermetureMenu = () => {
-  const boutons = screen.getAllByRole("button").filter((bouton) => !bouton.closest("a"));
-  if (boutons.length !== 1) {
-    throw new Error(`Un seul bouton de fermeture attendu, ${boutons.length} trouvé(s).`);
-  }
-  return boutons[0];
-};
+// Échoue si le bouton n'a pas de nom accessible, ou s'il n'est pas unique.
+export const boutonFermetureMenu = () =>
+  screen.getByRole("button", { name: nomDansUneLangue("menu.close") });
