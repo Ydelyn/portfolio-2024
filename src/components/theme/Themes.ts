@@ -52,7 +52,7 @@ const alignerGrandEcran = (theme: Theme): Theme => {
     if (typeof regle !== "object" || regle === null || !("fontSize" in regle)) return;
 
     const grille = 4 / (Number(style.lineHeight) * typography.htmlFontSize);
-    const taille = Math.round(parseFloat(String(regle.fontSize)) / grille) * grille;
+    const taille = Math.round(Number.parseFloat(String(regle.fontSize)) / grille) * grille;
     typography[variante] = {
       ...style,
       [GRAND_ECRAN]: { fontSize: `${Math.round(taille * 10000) / 10000}rem` },
