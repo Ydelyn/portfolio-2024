@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import type { RefObject } from "react";
 
 export const useInViewport = (
-    elementRef,
-    unobserveOnIntersect,
-    options = {}
+    elementRef: RefObject<Element>,
+    unobserveOnIntersect?: boolean,
+    options: IntersectionObserverInit = {}
 ) => {
     const [intersect, setIntersect] = useState(false);
     const [isUnobserved, setIsUnobserved] = useState(false);

@@ -21,10 +21,14 @@ Ce portfolio est une vitrine de mes compétences en développement, design et au
 Le projet demande Node 24 (version indiquée dans `.nvmrc`).
 
 ```bash
-npm ci                           # installe les versions exactes de package-lock.json
-npm start                        # serveur de développement, http://localhost:3000
-npm run build                    # construit le site et pré-rend le HTML dans build/
-npm test -- --watchAll=false     # lance les tests une fois
+npm ci                 # installe les versions exactes de package-lock.json
+npm start              # serveur de développement, http://localhost:3000
+npm run build          # construit le site et pré-rend le HTML dans build/
+npm run preview        # sert le contenu de build/, http://localhost:4173
+npm run lint           # vérifie le code avec ESLint
+npm run typecheck      # vérifie les types avec TypeScript
+npm test               # lance les tests et les relance à chaque modification
+npm test -- --run      # lance les tests une fois
 ```
 
 Pour ajouter ou mettre à jour une dépendance, utilisez `npm install`, puis commitez `package.json` et `package-lock.json` ensemble.
@@ -35,7 +39,7 @@ Pour ajouter ou mettre à jour une dépendance, utilisez `npm install`, puis com
 - **`main`** : version publiée sur [www.lycdev.tech](https://www.lycdev.tech). Elle ne change qu'à la publication, par une pull request de `develop` vers `main`.
 - **Correctif urgent** : il part de `main`, y revient par une pull request, puis est reporté dans `develop`.
 
-Chaque pull request vers `develop` ou `main` lance automatiquement le build et les tests.
+Chaque pull request vers `develop` ou `main` lance automatiquement le lint, la vérification des types, le build et les tests.
 
 ## Comment contribuer
 

@@ -79,7 +79,8 @@ export const TextDecrypt = (props) => {
 
     return (
         <p>
-          {result}
+          {/* L'animation part d'un texte vide : le pré-rendu écrit le texte final. */}
+          {import.meta.env.SSR ? props.text : result}
           {" "}
         </p>
     );

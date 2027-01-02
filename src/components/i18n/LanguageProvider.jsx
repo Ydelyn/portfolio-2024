@@ -25,7 +25,7 @@ export const LanguageProvider = ({children}) => {
 
     const [language, setLanguage] = useState(getInitialMode() ? "en" : "fr");
 
-    const [t, i18n] = useTranslation('common');
+    const [, i18n] = useTranslation('common');
 
     const toggleLanguage = () => {
         if (language === "fr") {

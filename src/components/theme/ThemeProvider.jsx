@@ -6,7 +6,8 @@ export const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
     const getInitialMode = () => {
-        if (typeof localStorage === "undefined") return true;
+        // Selon sa version, Node fournit ou non localStorage : tester aussi window.
+        if (typeof window === "undefined" || typeof localStorage === "undefined") return true;
         const isReturningUser = "dark" in localStorage;
         const savedMode = JSON.parse(localStorage.getItem("dark"));
         const userPrefersDark = getPrefColorScheme();

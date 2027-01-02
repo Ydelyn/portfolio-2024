@@ -30,8 +30,8 @@ import { ThemeContext } from "../theme/ThemeProvider";
 const DisplacementSphere = (props) => {
     const { theme } = useContext(ThemeContext);
     const rgbBackground = theme === "light" ? "250 250 250" : "17 17 17";
-    const width = useRef(window.innerWidth);
-    const height = useRef(window.innerHeight);
+    const width = useRef(import.meta.env.SSR ? 0 : window.innerWidth);
+    const height = useRef(import.meta.env.SSR ? 0 : window.innerHeight);
     const start = useRef(Date.now());
     const canvasRef = useRef();
     const mouse = useRef();
